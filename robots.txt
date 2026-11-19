@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /reseaux/
+
+Sitemap: https://www.soluprint3d77.fr/sitemap.xml
