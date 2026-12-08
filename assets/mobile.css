@@ -17,7 +17,7 @@
 
 /* Contact : titre « Votre partenaire de proximité en Seine-et-Marne », réduit sur téléphone */
 @media screen and (max-width: 768px) {
-  .heading-module-5ff3b39f-3af9-46de-902d-2cf3bf50e7b7 h1 { line-height: 1.25; hyphens: manual; -webkit-hyphens: manual; }
+  .heading-module-5ff3b39f-3af9-46de-902d-2cf3bf50e7b7 h1, .heading-module-5ff3b39f-3af9-46de-902d-2cf3bf50e7b7 h2 { line-height: 1.25; hyphens: manual; -webkit-hyphens: manual; }
   .heading-module-5ff3b39f-3af9-46de-902d-2cf3bf50e7b7 .desktop-font-size-48 { font-size: 28px; }
 }
 

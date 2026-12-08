@@ -6,7 +6,7 @@
   --spx-cyan: #22a6a4;
   --spx-navy: #2c344c;
   --spx-slate: #405f83;
-  --spx-blue: #0d7ae3;
+  --spx-blue: #0a6fd0;
   font-family: "Open Sans", OpenSans, system-ui, sans-serif;
   color: var(--spx-ink);
   padding: 64px 20px;
@@ -173,7 +173,7 @@
 .spx-a a { color: var(--spx-teal); font-weight: 600; }
 .spx-faq-cta { background: var(--spx-teal); color: #fff; border-radius: 14px; padding: 30px 28px; text-align: center; margin-top: 8px; }
 .spx-faq-cta h2 { color: #fff; font-size: 22px; margin: 0 0 6px; }
-.spx-faq-cta p { margin: 0 0 18px; color: rgba(255,255,255,.82); }
+.spx-faq-cta p { margin: 0 0 18px; color: #fff; }
 @media (max-width: 640px) {
   .spx-faq-hero { padding: 48px 16px 8px; }
   .spx-faq-hero p { font-size: 16.5px; }

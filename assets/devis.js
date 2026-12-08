@@ -11,6 +11,34 @@
   var current = 0;
   var loadedAt = Date.now();
 
+  // Zone annoncée par les lecteurs d'écran (changement d'étape, erreurs)
+  var live = document.createElement('p');
+  live.className = 'sp-sr-only';
+  live.setAttribute('role', 'status');
+  root.appendChild(live);
+  function announce(msg) { live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 50); }
+
+  // Chaque message d'erreur reçoit un identifiant, pour être relié à son champ
+  root.querySelectorAll('[data-sp-required]').forEach(function (block, n) {
+    var err = block.querySelector('.sp-error');
+    if (err && !err.id) err.id = 'sp-err-' + n;
+  });
+  function fields(block) {
+    return Array.prototype.slice.call(block.querySelectorAll('input:not([type=hidden]), textarea'));
+  }
+  function setInvalid(block, bad) {
+    var err = block.querySelector('.sp-error');
+    fields(block).forEach(function (f) {
+      if (bad) {
+        f.setAttribute('aria-invalid', 'true');
+        if (err) f.setAttribute('aria-describedby', err.id);
+      } else {
+        f.removeAttribute('aria-invalid');
+        if (err && f.getAttribute('aria-describedby') === err.id) f.removeAttribute('aria-describedby');
+      }
+    });
+  }
+
   function show(i) {
     current = i;
     steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
@@ -20,7 +48,11 @@
     });
     prev.hidden = i === 0;
     next.textContent = i === steps.length - 1 ? 'Envoyer ma demande' : 'Continuer';
+    var legend = steps[i].querySelector('legend');
+    if (announced) announce('Étape ' + (i + 1) + ' sur ' + steps.length + (legend ? ' : ' + legend.textContent.trim() : ''));
+    announced = true;
   }
+  var announced = false;
 
   function scrollToTop() {
     var top = root.getBoundingClientRect().top + window.pageYOffset - 100;
@@ -51,7 +83,11 @@
     });
   });
 
-  function clearError(block) { if (block) block.classList.remove('sp-invalid'); }
+  function clearError(block) {
+    if (!block || !block.classList.contains('sp-invalid')) return;
+    block.classList.remove('sp-invalid');
+    setInvalid(block, false);
+  }
   root.addEventListener('input', function (e) { clearError(e.target.closest('[data-sp-required]')); });
   root.addEventListener('change', function (e) { clearError(e.target.closest('[data-sp-required]')); });
 
@@ -76,13 +112,19 @@
   }
 
   function validate(step) {
-    var first = null;
+    var first = null, errors = [];
     step.querySelectorAll('[data-sp-required]').forEach(function (block) {
       var ok = blockValid(block);
       block.classList.toggle('sp-invalid', !ok);
-      if (!ok && !first) first = block;
+      setInvalid(block, !ok);
+      if (!ok) {
+        var err = block.querySelector('.sp-error');
+        if (err) errors.push(err.textContent.trim());
+        if (!first) first = block;
+      }
     });
     if (first) {
+      announce(errors.length > 1 ? errors.length + ' champs à corriger. ' + errors.join(' ') : errors.join(' '));
       var f = first.querySelector('input:not([type=hidden]):not([disabled]), textarea');
       if (f) f.focus({ preventScroll: true });
       first.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -108,7 +150,15 @@
     form.style.display = 'none';
     done.classList.add('is-active');
     layers.forEach(function (l) { l.classList.add('is-done'); l.classList.remove('is-current'); });
+    focusDone();
     scrollToTop();
+  }
+
+  // Après l'envoi, le focus va sur le message de confirmation (lu par les lecteurs d'écran)
+  function focusDone() {
+    var h = done.querySelector('h1, h2, h3') || done;
+    h.setAttribute('tabindex', '-1');
+    h.focus({ preventScroll: true });
   }
 
   function submit() {
@@ -132,6 +182,7 @@
       form.style.display = 'none';
       done.classList.add('is-active');
       layers.forEach(function (l) { l.classList.add('is-done'); l.classList.remove('is-current'); });
+      focusDone();
       scrollToTop();
     });
     form.setAttribute('target', 'sp-sink');
