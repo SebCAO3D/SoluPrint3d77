@@ -182,3 +182,20 @@
   .spx-a { padding: 0 18px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .spx-q summary::after { transition: none; } }
+
+/* Tarifs indicatifs (page Services) et rappel sur l'accueil */
+.spx-prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.spx-price {
+  background: #fff; border-radius: 14px; padding: 24px 22px;
+  border-top: 5px solid var(--spx-cyan); box-shadow: 0 10px 30px rgba(44, 52, 76, .08);
+}
+.spx-price h3 { font-family: Montserrat, system-ui, sans-serif; font-size: 18px; line-height: 1.3; margin: 0 0 10px; color: var(--spx-navy); }
+.spx-price .spx-amount { font-family: Montserrat, system-ui, sans-serif; font-weight: 600; font-size: 26px; color: var(--spx-teal); margin: 0 0 8px; }
+.spx-price .spx-amount small { display: block; font-size: 13px; font-weight: 400; color: var(--spx-slate); }
+.spx-price p { margin: 0; color: var(--spx-slate); line-height: 1.5; font-size: 15px; }
+.spx-note { text-align: center; color: var(--spx-slate); font-size: 14px; line-height: 1.6; margin: 28px auto 0; max-width: 46em; }
+.spx-price-strip { text-align: center; margin: 28px auto 0; color: var(--spx-navy); font-size: 16px; line-height: 1.7; }
+.spx-price-strip b { color: var(--spx-teal); }
+@media (max-width: 960px) { .spx-prices { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .spx-prices { grid-template-columns: 1fr; } }
+#tarifs { scroll-margin-top: 110px; }
