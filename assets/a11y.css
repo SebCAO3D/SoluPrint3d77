@@ -89,3 +89,7 @@ button:focus-visible,
 .heading-root h1.sp-h1-as-h2 { margin-block: 0.83em; }
 .heading-root h2.sp-h2-as-h3 { margin-block: 1em; }
 .heading-root h2.sp-h2-as-h1 { margin-block: 0.67em; }
+
+/* Une colonne vide de la grille du thème dépassait de 34 px à droite sur ordinateur
+   (défilement horizontal inutile). « clip » coupe ce dépassement sans gêner l'en-tête fixe. */
+html, body { overflow-x: clip; }
